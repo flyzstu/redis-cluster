@@ -1,0 +1,60 @@
+version: "2"
+
+run:
+  timeout: 5m
+  allow-parallel-runners: true
+
+linters:
+  default: none
+  enable:
+    - copyloopvar
+    - dupl
+    - errcheck
+    - ginkgolinter
+    - goconst
+    - gocyclo
+    - govet
+    - ineffassign
+    - lll
+    - misspell
+    - nakedret
+    - prealloc
+    - revive
+    - staticcheck
+    - unconvert
+    - unparam
+    - unused
+  settings:
+    revive:
+      rules:
+        - name: comment-spacings
+  exclusions:
+    # Keep the default exclusions plus the project-specific relaxations.
+    generated: lax
+    rules:
+      - path: api/
+        linters:
+          - lll
+      - path: internal/
+        linters:
+          - dupl
+          - lll
+      # Tests use literal fixture values (pod IPs, redis.conf keys) on
+      # purpose: naming them would hide what the assertion is about.
+      - path: _test\.go
+        linters:
+          - dupl
+          - lll
+          - goconst
+      - path: test/
+        linters:
+          - dupl
+          - lll
+          - goconst
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    generated: lax

@@ -1,0 +1,37 @@
+apiVersion: cache.example.com/v1alpha1
+kind: RedisCluster
+metadata:
+  name: demo
+  namespace: default
+spec:
+  masters: 3
+  replicasPerMaster: 1
+  image: redis:7.2.4
+  imagePullPolicy: IfNotPresent
+  port: 6379
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+  storage:
+    size: 1Gi
+    storageClassName: ""
+  redisConfig:
+    maxmemory-policy: allkeys-lru
+    appendonly: "yes"
+  clusterNodeTimeout: 5000
+  podTemplate:
+    annotations: {}
+    tolerations: []
+  deletionPolicy: Retain
+  # Password authentication (requirepass + masterauth) from a Secret in the
+  # same namespace. Create the Secret first:
+  #   kubectl create secret generic demo-auth --from-literal=password='...'
+  # auth:
+  #   secretRef:
+  #     name: demo-auth
+  #     key: password
+  networkPolicy:
+    enabled: false
